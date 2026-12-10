@@ -38,7 +38,18 @@ function fields(x){return {name:x.name.trim(),description:x.description.trim(),c
 app.use("/api/spots",authenticate);
 app.get("/api/spots",(_req,res)=>res.json(read(spotsFile)));
 app.get("/api/spots/:id",(req,res)=>{const spot=read(spotsFile).find(s=>s._id===req.params.id);if(!spot)return res.status(404).json({message:"Spot not found"});res.json(spot);});
-app.post("/api/spots",(req,res)=>{const x=req.body;if(!validate(x))return res.status(400).json({message:"Invalid spot data"});const spot={_id:crypto.randomUUID(),...fields(x),createdAt:new Date().toISOString()};write(spotsFile,[...read(spotsFile),spot]);res.status(201).json(spot);});
+app.post("/api/spots",(req,res)=>{const x=req.body;if(!validate(x))return res.status(400).json({message:"Invalid spot data"});const spots=read(spotsFile);
+ const clientId=x.clientId;
+ if(clientId!=null&&(typeof clientId!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(clientId)))return res.status(400).json({message:"Invalid client ID"});
+ const existing=clientId&&spots.find(s=>s._id===clientId);
+ if(existing){
+   if(existing._createdBy!==req.user._id)return res.status(409).json({message:"ID conflict"});
+   const updated={...existing,...fields(x)};
+   write(spotsFile,spots.map(s=>s._id===clientId?updated:s));
+   return res.json(updated);
+ }
+ const spot={_id:clientId||crypto.randomUUID(),...fields(x),createdAt:new Date().toISOString(),_createdBy:req.user._id};
+ write(spotsFile,[...spots,spot]);res.status(201).json(spot);});
 app.put("/api/spots/:id",(req,res)=>{const spots=read(spotsFile),index=spots.findIndex(s=>s._id===req.params.id);if(index<0)return res.status(404).json({message:"Spot not found"});const x={...spots[index],...req.body};if(!validate(x))return res.status(400).json({message:"Invalid spot data"});spots[index]={...spots[index],...fields(x)};write(spotsFile,spots);res.json(spots[index]);});
 app.delete("/api/spots/:id",(req,res)=>{const spots=read(spotsFile),next=spots.filter(s=>s._id!==req.params.id);if(next.length===spots.length)return res.status(404).json({message:"Spot not found"});write(spotsFile,next);res.status(204).end();});
 app.use((err,req,res,next)=>res.status(err.status||500).json({message:"Request failed"}));
