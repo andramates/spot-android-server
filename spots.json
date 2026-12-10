@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "1",
+    "name": "Central Park",
+    "description": "A beautiful park for walking and relaxing.",
+    "category": "Nature",
+    "latitude": 40.7829,
+    "longitude": -73.9654,
+    "createdAt": "2026-10-10T14:30:00Z",
+    "isFavorite": true
+  },
+  {
+    "_id": "2",
+    "name": "Brooklyn Bridge 2",
+    "description": "An iconic location with great skyline views.",
+    "category": "Sightseeing",
+    "latitude": 40.7061,
+    "longitude": -73.9969,
+    "createdAt": "2026-10-10T14:30:00Z",
+    "isFavorite": false
+  },
+  {
+    "_id": "3",
+    "name": "Times Square",
+    "description": "A lively place full of lights and entertainment.",
+    "category": "Entertainment",
+    "latitude": 40.758,
+    "longitude": -73.9855,
+    "createdAt": "2026-10-10T14:30:00Z",
+    "isFavorite": false
+  },
+  {
+    "_id": "629d23c1-0143-4a96-a2d1-29f5ace75920",
+    "name": "Moose 2",
+    "description": "Cafenea",
+    "category": "Cafenea",
+    "latitude": 44,
+    "longitude": 22,
+    "isFavorite": true,
+    "createdAt": "2026-12-10T14:36:56.725Z"
+  },
+  {
+    "_id": "897152fe-6f8c-4d31-9808-9f7b37a3079c",
+    "name": "Roots",
+    "description": "Cafea",
+    "category": "Cafenea",
+    "latitude": 42,
+    "longitude": 21,
+    "isFavorite": false,
+    "createdAt": "2026-12-10T15:09:18.955Z"
+  },
+  {
+    "_id": "fba87a81-13d2-4ac0-98e4-7bf33b7b36a3",
+    "name": "Test",
+    "description": "test2",
+    "category": "t",
+    "latitude": 22,
+    "longitude": 22,
+    "isFavorite": false,
+    "createdAt": "2026-12-10T16:27:57.809Z"
+  }
+]
