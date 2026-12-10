@@ -21,5 +21,11 @@ test('JWT and Spot REST lifecycle',async()=>{
  r=await req('/api/spots/'+saved._id,'PUT',{name:'Updated'});assert.equal(r.status,200);assert.equal((await r.json()).name,'Updated');
  assert.equal((await req('/api/spots/'+saved._id,'PUT',{latitude:100})).status,400);
  assert.equal((await req('/api/spots/'+saved._id,'DELETE')).status,204);
+ const clientId='11111111-2222-4333-8444-555555555555';
+ r=await req('/api/spots','POST',{...input,clientId});assert.equal(r.status,201);assert.equal((await r.json())._id,clientId);
+ r=await req('/api/spots','POST',{...input,clientId,name:'Offline edited'});assert.equal(r.status,200);assert.equal((await r.json()).name,'Offline edited');
+ const all=await (await req('/api/spots')).json();assert.equal(all.filter(s=>s._id===clientId).length,1);
+ r=await req('/api/spots/'+clientId,'PUT',{name:'Edited again'});assert.equal(r.status,200);
+ assert.equal((await req('/api/spots','POST',{...input,clientId:'invalid'})).status,400);
  } finally {await new Promise(r=>server.close(r));fs.rmSync(folder,{recursive:true,force:true});}
 });
